@@ -373,7 +373,7 @@ public:
         streamParams.set_stream_ids({ streamId });
         incomingAudioDescription->AddStream(streamParams);
 
-        threads->getWorkerThread()->BlockingCall([this, &outgoingAudioDescription, &incomingAudioDescription, onAudioLevelUpdated = std::move(onAudioLevelUpdated), ssrc = mediaContent.ssrc]() {
+        threads->getWorkerThread()->BlockingCall([this, &outgoingAudioDescription, &incomingAudioDescription, onAudioLevelsUpdated = std::move(onAudioLevelsUpdated), ssrc = mediaContent.ssrc]() {
             disablePayloadTypeDemuxing(_audioChannel);
             setLocalContent(_audioChannel, outgoingAudioDescription.get(), webrtc::SdpType::kOffer);
             setRemoteContent(_audioChannel, incomingAudioDescription.get(), webrtc::SdpType::kAnswer);
